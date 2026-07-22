@@ -91,8 +91,14 @@ Flags: `--language {hi,mixedcode,en,auto,oracle}`, `--normalizer {indic,english}
 | fleurs_en | `google/fleurs` (en_us) | test | en | google/fleurs — CC-BY-4.0 |
 
 The Hindi and code-switch sets are hosted on the Hugging Face Hub under the Trelis
-organization; each mirror's dataset card carries its upstream source and license. The Vistaar
-sets follow the AI4Bharat [Vistaar](https://github.com/AI4Bharat/vistaar) benchmark selection;
+organization; each mirror's dataset card carries its upstream source and license. The seven
+Vistaar sets are staged unmodified from AI4Bharat's official Vistaar benchmark archive
+(`https://indicwhisper.objectstore.e2enetworks.net/vistaar_benchmarks/<set>.zip`, as
+distributed by the [Vistaar](https://github.com/AI4Bharat/vistaar) repository), so they are
+the exact test clips used by the IndicWhisper/Vistaar paper and by anyone benchmarking
+against it. Note these are the official *test* splits, which differ from the `train`/`valid`
+splits published in the corresponding `ai4bharat/*` Hugging Face repos (e.g. Kathbath Hindi
+test is 1,929 clips; the HF repo's valid split is a different, larger set).
 IndicVoices-500 is a 500-sample control from the IndicVoices Hindi validation split.
 
 ## Attribution
