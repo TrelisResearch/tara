@@ -75,13 +75,13 @@ Flags: `--language {hi,mixedcode,en,auto,oracle}`, `--normalizer {indic,english}
 
 | Registry name | Dataset | Split | Language mode | Source & license |
 |---|---|---|---|---|
-| kathbath | `Trelis/vistaar-hi-kathbath-test` | test | hi | [AI4Bharat Kathbath](https://huggingface.co/datasets/ai4bharat/Kathbath) (IndicSUPERB) — CC0-1.0 |
-| kathbath_hard | `Trelis/vistaar-hi-kathbath_noisy-test` | test | hi | AI4Bharat Kathbath-hard (IndicSUPERB) — CC0-1.0 |
-| mucs | `Trelis/vistaar-hi-mucs-test` | test | hi | [MUCS 2021, OpenSLR-104](https://www.openslr.org/104/) — CC-BY-SA-4.0 |
-| gramvaani | `Trelis/vistaar-hi-gramvaani-test` | test | hi | [Gram Vaani ASR 2022, OpenSLR-118](https://www.openslr.org/118/) — academic use; commercial by permission |
-| indictts | `Trelis/vistaar-hi-indictts-test` | test | hi | [IndicTTS, IIT Madras](https://www.iitm.ac.in/donlab/indictts/database) — IITM license |
-| commonvoice | `Trelis/vistaar-hi-commonvoice-test` | test | hi | [Mozilla Common Voice](https://commonvoice.mozilla.org/) — CC0-1.0 |
-| fleurs | `Trelis/vistaar-hi-fleurs-test` | test | hi | [google/fleurs](https://huggingface.co/datasets/google/fleurs) — CC-BY-4.0 |
+| kathbath | `Trelis/vistaar-hi-kathbath-test` | test | hi | [AI4Bharat Kathbath](https://huggingface.co/datasets/ai4bharat/Kathbath) (IndicSUPERB) via [Vistaar](https://github.com/AI4Bharat/vistaar) — CC0-1.0 |
+| kathbath_hard | `Trelis/vistaar-hi-kathbath_noisy-test` | test | hi | AI4Bharat Kathbath-hard (IndicSUPERB) via [Vistaar](https://github.com/AI4Bharat/vistaar) — CC0-1.0 |
+| mucs | `Trelis/vistaar-hi-mucs-test` | test | hi | [MUCS 2021, OpenSLR-104](https://www.openslr.org/104/) via [Vistaar](https://github.com/AI4Bharat/vistaar) — CC-BY-SA-4.0 |
+| gramvaani | `Trelis/vistaar-hi-gramvaani-test` | test | hi | [Gram Vaani ASR 2022, OpenSLR-118](https://www.openslr.org/118/) via [Vistaar](https://github.com/AI4Bharat/vistaar) — academic use; commercial by permission |
+| indictts | `Trelis/vistaar-hi-indictts-test` | test | hi | [IndicTTS, IIT Madras](https://www.iitm.ac.in/donlab/indictts/database) via [Vistaar](https://github.com/AI4Bharat/vistaar) — IITM license |
+| commonvoice | `Trelis/vistaar-hi-commonvoice-test` | test | hi | [Mozilla Common Voice](https://commonvoice.mozilla.org/) via [Vistaar](https://github.com/AI4Bharat/vistaar) — CC0-1.0 |
+| fleurs | `Trelis/vistaar-hi-fleurs-test` | test | hi | [google/fleurs](https://huggingface.co/datasets/google/fleurs) via [Vistaar](https://github.com/AI4Bharat/vistaar) — CC-BY-4.0 |
 | iv500 | `Trelis/indicvoices-500-hi-eval` | eval | hi | [AI4Bharat IndicVoices](https://huggingface.co/datasets/ai4bharat/indicvoices) — CC-BY-4.0 |
 | coshe | `Trelis/CoSHE-500` | eval | oracle | [soketlabs/CoSHE-Eval](https://huggingface.co/datasets/soketlabs/CoSHE-Eval) — CC-BY-NC-4.0 |
 | cs_fleurs | `Trelis/cs-fleurs-hineng-read-test` | test | mixedcode | [CS-FLEURS](https://huggingface.co/datasets/byan/cs-fleurs) — CC-BY-NC-4.0 |
