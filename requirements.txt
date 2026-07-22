@@ -1,0 +1,8 @@
+torch>=2.2
+transformers>=4.46,<4.47
+datasets>=2.21
+jiwer>=3.0
+whisper-normalizer
+librosa
+soundfile
+numpy<2
