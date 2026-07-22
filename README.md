@@ -70,27 +70,40 @@ Flags: `--language {hi,mixedcode,en,auto,oracle}`, `--normalizer {indic,english}
 
 ## Datasets
 
-| Registry name | Dataset | Config | Split | Language mode | Normalizer |
-|---|---|---|---|---|---|
-| kathbath | `Trelis/vistaar-hi-kathbath-test` | – | test | hi | indic |
-| kathbath_hard | `Trelis/vistaar-hi-kathbath_noisy-test` | – | test | hi | indic |
-| mucs | `Trelis/vistaar-hi-mucs-test` | – | test | hi | indic |
-| gramvaani | `Trelis/vistaar-hi-gramvaani-test` | – | test | hi | indic |
-| indictts | `Trelis/vistaar-hi-indictts-test` | – | test | hi | indic |
-| commonvoice | `Trelis/vistaar-hi-commonvoice-test` | – | test | hi | indic |
-| fleurs | `Trelis/vistaar-hi-fleurs-test` | – | test | hi | indic |
-| iv500 | `Trelis/indicvoices-500-hi-eval` | – | eval | hi | indic |
-| coshe | `Trelis/coshe-500-internal-30s-eval` | – | eval | oracle | indic |
-| cs_fleurs | `Trelis/cs-fleurs-hineng-read-test` | – | test | mixedcode | indic |
-| hiacc_adult | `Trelis/hiacc-adult-test-eval` | – | adult_test | hi | indic |
-| hiacc_child | `Trelis/hiacc-child-test-eval` | – | child_test | hi | indic |
-| commonvoice_en | `fsicoli/common_voice_17_0` | en | test | en | english |
-| fleurs_en | `google/fleurs` | en_us | test | en | english |
+| Registry name | Dataset | Split | Language mode | Source & license |
+|---|---|---|---|---|
+| kathbath | `Trelis/vistaar-hi-kathbath-test` | test | hi | [AI4Bharat Kathbath](https://huggingface.co/datasets/ai4bharat/Kathbath) (IndicSUPERB) — CC0-1.0 |
+| kathbath_hard | `Trelis/vistaar-hi-kathbath_noisy-test` | test | hi | AI4Bharat Kathbath-hard (IndicSUPERB) — CC0-1.0 |
+| mucs | `Trelis/vistaar-hi-mucs-test` | test | hi | [MUCS 2021, OpenSLR-104](https://www.openslr.org/104/) — CC-BY-SA-4.0 |
+| gramvaani | `Trelis/vistaar-hi-gramvaani-test` | test | hi | [Gram Vaani ASR 2022, OpenSLR-118](https://www.openslr.org/118/) — academic use; commercial by permission |
+| indictts | `Trelis/vistaar-hi-indictts-test` | test | hi | [IndicTTS, IIT Madras](https://www.iitm.ac.in/donlab/indictts/database) — IITM license |
+| commonvoice | `Trelis/vistaar-hi-commonvoice-test` | test | hi | [Mozilla Common Voice](https://commonvoice.mozilla.org/) — CC0-1.0 |
+| fleurs | `Trelis/vistaar-hi-fleurs-test` | test | hi | [google/fleurs](https://huggingface.co/datasets/google/fleurs) — CC-BY-4.0 |
+| iv500 | `Trelis/indicvoices-500-hi-eval` | eval | hi | [AI4Bharat IndicVoices](https://huggingface.co/datasets/ai4bharat/indicvoices) — CC-BY-4.0 |
+| coshe | `Trelis/coshe-500-internal-30s-eval` | eval | oracle | Trelis internal — proprietary |
+| cs_fleurs | `Trelis/cs-fleurs-hineng-read-test` | test | mixedcode | [CS-FLEURS](https://huggingface.co/datasets/byan/cs-fleurs) — CC-BY-NC-4.0 |
+| hiacc_adult | `Trelis/hiacc-adult-test-eval` | adult_test | hi | [HiACC, Zenodo](https://zenodo.org/records/15551669) — CC-BY-4.0 |
+| hiacc_child | `Trelis/hiacc-child-test-eval` | child_test | hi | HiACC (children), Zenodo — CC-BY-4.0 |
+| commonvoice_en | `fsicoli/common_voice_17_0` (en) | test | en | Mozilla Common Voice — CC0-1.0 |
+| fleurs_en | `google/fleurs` (en_us) | test | en | google/fleurs — CC-BY-4.0 |
 
 The Hindi and code-switch sets are hosted on the Hugging Face Hub under the Trelis
-organization; the English sets use public Common Voice and FLEURS. The Vistaar sets derive
-from the AI4Bharat Vistaar benchmark; IndicVoices-500 is a 500-sample control from the
-IndicVoices Hindi validation split.
+organization; each mirror's dataset card carries its upstream source and license. The Vistaar
+sets follow the AI4Bharat [Vistaar](https://github.com/AI4Bharat/vistaar) benchmark selection;
+IndicVoices-500 is a 500-sample control from the IndicVoices Hindi validation split.
+
+## Attribution
+
+- We thank [Gram Vaani](https://gramvaani.org) for permission to use the
+  [Gram Vaani ASR Challenge 2022 Corpus](https://www.openslr.org/118/).
+- Kathbath / IndicVoices: [AI4Bharat](https://ai4bharat.iitm.ac.in/) (IndicSUPERB, Javed et al.
+  AAAI 2023; IndicVoices). Benchmark selection follows AI4Bharat
+  [Vistaar](https://github.com/AI4Bharat/vistaar) (Bhogale et al.).
+- MUCS 2021: Diwan et al., Interspeech 2021 ([OpenSLR-104](https://www.openslr.org/104/)).
+- IndicTTS: DON Lab, IIT Madras.
+- Common Voice: Mozilla Foundation. FLEURS: Conneau et al. (Google).
+- CS-FLEURS: Yan et al. ([byan/cs-fleurs](https://huggingface.co/datasets/byan/cs-fleurs)).
+- HiACC: Shruti Singh, [Zenodo record 15551669](https://zenodo.org/records/15551669).
 
 ## Per-utterance predictions
 
