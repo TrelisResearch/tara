@@ -1,5 +1,7 @@
 # Tara — Evaluation
 
+> Watch the launch video [here](https://youtu.be/R4-p5JuaBG4). Try via API [here](https://router.trelis.com/models).
+
 Reproducible WER evaluation for [**Trelis/tara**](https://huggingface.co/Trelis/tara), a
 Hindi / mixed-code (Hinglish) speech-recognition model. This repository contains the exact
 text normalizer, the exact card inference code, and the exact WER computation used for every
