@@ -26,7 +26,7 @@ BENCHMARKS = {
     "iv500":          dict(dataset="Trelis/indicvoices-500-hi-eval",        config=None, split="eval", text=None, language="hi",  normalizer="indic", group="control"),
 
     # --- Code-switch / mixed-code, scored with the Indic normalizer ---
-    "coshe":          dict(dataset="Trelis/coshe-500-internal-30s-eval",    config=None, split="eval",       text=None, language="oracle",    normalizer="indic", group="mixedcode"),
+    "coshe":          dict(dataset="Trelis/CoSHE-500",                      config=None, split="eval",       text=None, language="oracle",    normalizer="indic", group="mixedcode"),
     "cs_fleurs":      dict(dataset="Trelis/cs-fleurs-hineng-read-test",     config=None, split="test",       text=None, language="mixedcode", normalizer="indic", group="mixedcode"),
     "hiacc_adult":    dict(dataset="Trelis/hiacc-adult-test-eval",          config=None, split="adult_test", text=None, language="hi",        normalizer="indic", group="mixedcode"),
     "hiacc_child":    dict(dataset="Trelis/hiacc-child-test-eval",          config=None, split="child_test", text=None, language="hi",        normalizer="indic", group="mixedcode"),

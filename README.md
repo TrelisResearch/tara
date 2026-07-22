@@ -83,7 +83,7 @@ Flags: `--language {hi,mixedcode,en,auto,oracle}`, `--normalizer {indic,english}
 | commonvoice | `Trelis/vistaar-hi-commonvoice-test` | test | hi | [Mozilla Common Voice](https://commonvoice.mozilla.org/) — CC0-1.0 |
 | fleurs | `Trelis/vistaar-hi-fleurs-test` | test | hi | [google/fleurs](https://huggingface.co/datasets/google/fleurs) — CC-BY-4.0 |
 | iv500 | `Trelis/indicvoices-500-hi-eval` | eval | hi | [AI4Bharat IndicVoices](https://huggingface.co/datasets/ai4bharat/indicvoices) — CC-BY-4.0 |
-| coshe | `Trelis/coshe-500-internal-30s-eval` | eval | oracle | Trelis internal — proprietary |
+| coshe | `Trelis/CoSHE-500` | eval | oracle | [soketlabs/CoSHE-Eval](https://huggingface.co/datasets/soketlabs/CoSHE-Eval) — CC-BY-NC-4.0 |
 | cs_fleurs | `Trelis/cs-fleurs-hineng-read-test` | test | mixedcode | [CS-FLEURS](https://huggingface.co/datasets/byan/cs-fleurs) — CC-BY-NC-4.0 |
 | hiacc_adult | `Trelis/hiacc-adult-test-eval` | adult_test | hi | [HiACC, Zenodo](https://zenodo.org/records/15551669) — CC-BY-4.0 |
 | hiacc_child | `Trelis/hiacc-child-test-eval` | child_test | hi | HiACC (children), Zenodo — CC-BY-4.0 |
@@ -111,6 +111,7 @@ IndicVoices-500 is a 500-sample control from the IndicVoices Hindi validation sp
 - MUCS 2021: Diwan et al., Interspeech 2021 ([OpenSLR-104](https://www.openslr.org/104/)).
 - IndicTTS: DON Lab, IIT Madras.
 - Common Voice: Mozilla Foundation. FLEURS: Conneau et al. (Google).
+- CoSHE: Soket Labs ([soketlabs/CoSHE-Eval](https://huggingface.co/datasets/soketlabs/CoSHE-Eval)).
 - CS-FLEURS: Yan et al. ([byan/cs-fleurs](https://huggingface.co/datasets/byan/cs-fleurs)).
 - HiACC: Shruti Singh, [Zenodo record 15551669](https://zenodo.org/records/15551669).
 
