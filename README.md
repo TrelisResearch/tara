@@ -37,6 +37,9 @@ on clips ≤ 30 s with identical references.
 
 ### English (Whisper English normalizer)
 
+Scored on the first 300 clips of each test split (the registry sets `cap=300`; pass
+`--cap 0` at your own compute budget to run the full splits).
+
 | Benchmark | **Tara** | Sarvam | Scribe-v2 |
 |---|--:|--:|--:|
 | CommonVoice-en | 6.68 | 8.68 | **5.28** |
@@ -107,9 +110,10 @@ IndicVoices-500 is a 500-sample control from the IndicVoices Hindi validation sp
 
 ## Per-utterance predictions
 
-[`predictions/`](predictions/) contains Tara's raw per-utterance hypotheses for the 7 Vistaar
+[`predictions/`](predictions/) contains raw per-utterance hypotheses for the 7 Vistaar
 sets and IndicVoices-500, aligned to dataset row order (row *i* = *i*-th row of the benchmark
-dataset), each with the reference and clip duration. This lets you recompute WER under any
+dataset). Each file holds `refs` (reference transcripts), `hyps` (model output), `durs`
+(clip durations in seconds), plus `model`/`bench`/`beams` metadata. This lets you recompute WER under any
 normalizer of your choice, or inspect individual errors, without re-decoding:
 
 ```bash
@@ -142,4 +146,19 @@ whichever normalizer suits your comparison.
 
 ## License
 
-Apache 2.0.
+The evaluation **code** in this repository (`evaluation.py`, `normalizer.py`, `benchmarks.py`,
+`rescore_predictions.py`) is Apache 2.0.
+
+Everything under [`predictions/`](predictions/) is **data, not code, and is not covered by the
+Apache license**:
+
+- Reference transcripts remain under the licenses of their source corpora — Kathbath, MUCS,
+  GramVaani, and IndicTTS via the AI4Bharat [Vistaar](https://github.com/AI4Bharat/vistaar)
+  benchmark, Mozilla Common Voice (CC0), Google FLEURS (CC-BY-4.0), and AI4Bharat IndicVoices
+  (CC-BY-4.0).
+- Model hypotheses are provided for benchmarking and error analysis only. Outputs from
+  proprietary systems (e.g. commercial ASR APIs) remain subject to those providers' terms;
+  Tara's own outputs follow the [Trelis/tara](https://huggingface.co/Trelis/tara) model license.
+
+The evaluation datasets on the Hugging Face Hub carry their own licenses as stated on each
+dataset card.

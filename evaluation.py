@@ -80,26 +80,35 @@ def main():
     ap.add_argument("--benchmark", default=None, help="named entry from benchmarks.py")
     ap.add_argument("--dataset", default=None)
     ap.add_argument("--config", default=None)
-    ap.add_argument("--split", default="test")
+    ap.add_argument("--split", default=None)
     ap.add_argument("--text_column", default=None)
-    ap.add_argument("--language", default="hi", choices=["hi", "mixedcode", "en", "auto", "oracle"])
-    ap.add_argument("--normalizer", default="indic", choices=["indic", "english"])
+    ap.add_argument("--language", default=None, choices=["hi", "mixedcode", "en", "auto", "oracle"])
+    ap.add_argument("--normalizer", default=None, choices=["indic", "english"])
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float16", "float32"])
     ap.add_argument("--keep_long", action="store_true", help="do not drop clips > 30 s")
-    ap.add_argument("--cap", type=int, default=0, help="evaluate only the first N clips")
+    ap.add_argument("--cap", type=int, default=None, help="evaluate only the first N clips (0 = no cap)")
     args = ap.parse_args()
 
     if args.benchmark:
         if args.benchmark not in BENCHMARKS:
             raise SystemExit(f"unknown benchmark; choose from {list(BENCHMARKS)}")
         b = BENCHMARKS[args.benchmark]
-        args.dataset, args.config, args.split = b["dataset"], b["config"], b["split"]
+        # registry supplies defaults; explicit flags win
+        args.dataset = args.dataset or b["dataset"]
+        args.config = args.config or b["config"]
+        args.split = args.split or b["split"]
         args.text_column = args.text_column or b["text"]
-        args.language, args.normalizer = b["language"], b["normalizer"]
-        args.cap = args.cap or b.get("cap", 0)
+        args.language = args.language or b["language"]
+        args.normalizer = args.normalizer or b["normalizer"]
+        if args.cap is None:
+            args.cap = b.get("cap", 0)
     if not args.dataset:
         raise SystemExit("pass --benchmark=<name> or --dataset=<repo>")
+    args.split = args.split or "test"
+    args.language = args.language or "hi"
+    args.normalizer = args.normalizer or "indic"
+    args.cap = args.cap or 0
 
     nf = N.english_normalize if args.normalizer == "english" else N.normalize_category
     dtype = getattr(torch, args.dtype)
@@ -111,7 +120,7 @@ def main():
     model.generation_config.language = None
     ids = token_ids(processor.tokenizer)
 
-    ds = load_dataset(args.dataset, args.config, split=args.split, trust_remote_code=True)
+    ds = load_dataset(args.dataset, args.config, split=args.split)
     ds = ds.cast_column("audio", Audio(sampling_rate=16000))
 
     refs, hyps, dropped = [], [], 0

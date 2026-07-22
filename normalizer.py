@@ -63,7 +63,11 @@ def corpus_wer(refs, hyps, nf=normalize_category):
         rn = nf(r)
         if not rn:
             continue
-        o = jiwer.process_words(rn, nf(h) or " ")
-        S += o.substitutions + o.deletions + o.insertions
+        hn = nf(h)
+        if hn:
+            o = jiwer.process_words(rn, hn)
+            S += o.substitutions + o.deletions + o.insertions
+        else:  # empty hypothesis: every reference word is a deletion
+            S += len(rn.split())
         N += len(rn.split())
     return round(100 * S / max(1, N), 2)
