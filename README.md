@@ -1,6 +1,6 @@
 # Tara — Evaluation
 
-> Watch the launch video [here](https://youtu.be/R4-p5JuaBG4). Try via API [here](https://router.trelis.com/models).
+> Watch the launch video [here](https://youtu.be/R4-p5JuaBG4). Use Tara via the hosted [Trelis Speech API](https://trelis.com/tara/) (sync and async batch transcription; sign in at [console.trelis.com](https://console.trelis.com)).
 
 Reproducible WER evaluation for [**Trelis/tara**](https://huggingface.co/Trelis/tara), a
 Hindi / mixed-code (Hinglish) speech-recognition model. This repository contains the exact
